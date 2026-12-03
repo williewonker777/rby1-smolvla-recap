@@ -1,5 +1,5 @@
 {
-  "status": "public evaluation in progress; no efficacy conclusion",
+  "status": "public evaluation done 2026-11-26: B0 296/500, B1 244/500, R1 224/500; R1-B1 -4.0 pp, paired 95% CI [-7.6, -0.2] pp",
   "course_commit": "6e869d5c95341c740e38fa8bebcc658bfaa6c64f",
   "robot_commit": "146bec3b6530df919bcda1b0e8a646fcbe6766bf",
   "IsaacLab_commit_prefix": "e83a5d2",

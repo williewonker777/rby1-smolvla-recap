@@ -1,0 +1,7 @@
+# Fresh R4 T8 TRAIN: empty withdrawal and tilted transfer are distinct
+
+Five actually metered native 594-action original T8 failures (4035–4039) target stacking the middle black bowl on the back black bowl. An actual left close command begins at 57–60 in all five; no right close command. Front and left wrist observations were indexed directly from the original two camera videos at pre-close, close+16, close+48, release+5 and 593 (50 RGB frames). Ordered commands, video frames and outcome remain separate evidence.
+
+- 4035–4038: before/+16 the wrist views show the fingers around or near a bowl, but at +48 the fingers no longer visibly support it and distinct bowls are seen on the table. At the end the front view still shows separated bowls. A failed initial grasp and an early slip cannot be distinguished from these sparse snapshots.
+- 4039: at +48 the wrist camera shows a bowl tilted around the left fingers and at release+5 two bowls visibly approach/contact without staying nested; the last views again show separation. This supports a distinct unstable transfer hypothesis, not an exact contact or height measurement.
+- The registered empty-grasp replay only starts when exact live geometry proves an empty measured TCP retreat and the object never rose >=30 mm; it must not replace verified partial transfer. Use actual bowl z/target-relative error + left gripper witness on the already scheduled replay before proposing a different placement branch. No binary labels, frozen evaluation, or intervention decisions have been changed.

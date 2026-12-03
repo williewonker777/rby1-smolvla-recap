@@ -1,0 +1,9 @@
+# Fresh R4 T7 TRAIN: visible failure stages differ
+
+The five actually metered, separately reserved T7 trajectories (4035–4039) all ran 1,254 autonomous actions and ended at original failure. Two original viewpoints were independently aligned to seven native action indices (0, 150, 300, 450, 600, 900, 1253), 70 actual RGB frames. This is an exploratory visual comparison, not a classifier or a replacement for the physical success predicate.
+
+- **4038 differs:** the broadly open upper drawer's empty floor is visible from 300 through the 900 sample; the bowl is clearly outside on the table at 450 and 900. At 1253 the drawer looks less open. The real left close command stays active at controls 401–576, including the wrist view aimed at the bowl at 450. These observations establish a close command but do not establish finger contact or bowl lift. No sustained right close command was found.
+- **4035:** a smaller upper gap at 150–450, with the bowl visibly outside at 300 and 450. Later wrist views of the bowl are occluded; do not infer contact or exact drawer travel.
+- **4036 / 4037 / 4039:** no broad exposed upper floor at sampled times (4037 has a small gap at 900). Wrist snapshots show the bowl outside in all three. At least some hand-near-bowl views occur; this alone does not show a supported transfer.
+
+The existing T7 closed-drawer stall controller must still be gated by measured progress, actual official open/inside predicates and exact physical state on replay. In particular check whether 4038's real replay shows sustained open, which would correctly disqualify the closed-drawer recovery. If no intervention occurs, any separately registered geometry-specific future branch would need actual bowl height, upright/clearance and hand-contact evidence; the previous different T7 pilot lost 7.68 mm of drawer travel during placement. No labels, registered baseline, or existing trajectories were changed by this view-only analysis.
