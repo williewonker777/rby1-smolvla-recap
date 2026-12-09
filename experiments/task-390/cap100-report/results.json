@@ -1,0 +1,367 @@
+{
+  "task": "TASK-390",
+  "stop_time": "2026-12-09T10:49:03+09:00",
+  "public_seed_range_inclusive": [
+    100000,
+    100049
+  ],
+  "public_only_descriptive_for_selection": true,
+  "B0_public": {
+    "total": 296,
+    "per_task": {
+      "T1": 47,
+      "T2": 28,
+      "T3": 15,
+      "T4": 27,
+      "T5": 45,
+      "T6": 50,
+      "T7": 7,
+      "T8": 39,
+      "T9": 30,
+      "T10": 8
+    }
+  },
+  "completed_phases": {
+    "cap100": {
+      "total": 358,
+      "per_task": {
+        "T1": 47,
+        "T2": 38,
+        "T3": 17,
+        "T4": 27,
+        "T5": 45,
+        "T6": 50,
+        "T7": 28,
+        "T8": 39,
+        "T9": 30,
+        "T10": 37
+      },
+      "sources": {
+        "T1": "B0",
+        "T2": "cap100/T2",
+        "T3": "cap100/T3",
+        "T4": "B0",
+        "T5": "B0",
+        "T6": "B0",
+        "T7": "cap100/T7",
+        "T8": "B0",
+        "T9": "B0",
+        "T10": "cap100/T10"
+      },
+      "unique_training_episodes": 700,
+      "within_caps": true
+    },
+    "cap100-edge": {
+      "total": 364,
+      "per_task": {
+        "T1": 47,
+        "T2": 39,
+        "T3": 17,
+        "T4": 27,
+        "T5": 45,
+        "T6": 50,
+        "T7": 28,
+        "T8": 39,
+        "T9": 30,
+        "T10": 42
+      },
+      "sources": {
+        "T1": "B0",
+        "T2": "cap100-edge/T2",
+        "T3": "cap100/T3",
+        "T4": "B0",
+        "T5": "B0",
+        "T6": "B0",
+        "T7": "cap100/T7",
+        "T8": "B0",
+        "T9": "B0",
+        "T10": "cap100-edge/T10"
+      },
+      "unique_training_episodes": 700,
+      "within_caps": true
+    },
+    "cap100-p2": {
+      "total": 387,
+      "per_task": {
+        "T1": 47,
+        "T2": 39,
+        "T3": 17,
+        "T4": 50,
+        "T5": 45,
+        "T6": 50,
+        "T7": 28,
+        "T8": 39,
+        "T9": 30,
+        "T10": 42
+      },
+      "sources": {
+        "T1": "B0",
+        "T2": "cap100-edge/T2",
+        "T3": "cap100/T3",
+        "T4": "cap100-p2/T4/mix",
+        "T5": "B0",
+        "T6": "B0",
+        "T7": "cap100/T7",
+        "T8": "B0",
+        "T9": "B0",
+        "T10": "cap100-edge/T10"
+      },
+      "unique_training_episodes": 750,
+      "within_caps": true
+    },
+    "cap100-p3": {
+      "total": 398,
+      "per_task": {
+        "T1": 47,
+        "T2": 39,
+        "T3": 17,
+        "T4": 50,
+        "T5": 45,
+        "T6": 50,
+        "T7": 28,
+        "T8": 50,
+        "T9": 30,
+        "T10": 42
+      },
+      "sources": {
+        "T1": "B0",
+        "T2": "cap100-edge/T2",
+        "T3": "cap100/T3",
+        "T4": "cap100-p2/T4/mix",
+        "T5": "B0",
+        "T6": "B0",
+        "T7": "cap100/T7",
+        "T8": "cap100-p3/T8/mix",
+        "T9": "B0",
+        "T10": "cap100-edge/T10"
+      },
+      "unique_training_episodes": 800,
+      "within_caps": true
+    }
+  },
+  "fresh_100_seed_results": {
+    "T10": {
+      "seeds": [
+        47100,
+        47199
+      ],
+      "B0": 27,
+      "cap100": 75,
+      "edge": 79,
+      "cap100_lower95_vs_B0_pp": 36.0
+    },
+    "T7": {
+      "seeds": [
+        48100,
+        48199
+      ],
+      "B0": 31,
+      "cap100": 66,
+      "edge": null,
+      "cap100_lower95_vs_B0_pp": 24.0
+    },
+    "T3": {
+      "seeds": [
+        49100,
+        49199
+      ],
+      "B0": 27,
+      "cap100": 49,
+      "edge": 46,
+      "cap100_lower95_vs_B0_pp": 11.0
+    },
+    "T2": {
+      "seeds": [
+        50100,
+        50199
+      ],
+      "B0": 58,
+      "cap100": 80,
+      "edge": 82,
+      "cap100_lower95_vs_B0_pp": 11.0
+    },
+    "T4": {
+      "seeds": [
+        52000,
+        52099
+      ],
+      "totals": {
+        "B0": 57,
+        "mix": 100,
+        "long": 100
+      },
+      "mix_lower95_vs_B0_pp": 33.0,
+      "selected": "mix"
+    },
+    "T8": {
+      "seeds": [
+        56000,
+        56099
+      ],
+      "totals": {
+        "B0": 87,
+        "mix": 96
+      },
+      "mix_lower95_vs_B0_pp": 2.0,
+      "selected": "mix"
+    },
+    "T5": {
+      "seeds": [
+        58000,
+        58099
+      ],
+      "totals": {
+        "B0": 87,
+        "mix": 92
+      },
+      "mix_lower95_vs_B0_pp": -2.0,
+      "selected": "B0"
+    }
+  },
+  "len_T10": {
+    "totals": {
+      "B0": 27,
+      "cap100": 75,
+      "edge": 79,
+      "len": 94
+    },
+    "chosen": "len",
+    "public_successes": 47,
+    "vs_B0": {
+      "point_pp": 67.0,
+      "lower95_pp": 58.0
+    },
+    "vs_cap100": {
+      "point_pp": 19.0,
+      "lower95_pp": 11.0
+    },
+    "vs_edge": {
+      "point_pp": 15.0,
+      "lower95_pp": 7.0
+    }
+  },
+  "stopped_snapshot": {
+    "status": "verified aggregate, not len chain completion",
+    "total": 403,
+    "base_phase": "cap100-p3",
+    "only_replacement": "T10: edge 42/50 -> len 47/50",
+    "per_task": {
+      "T1": 47,
+      "T2": 39,
+      "T3": 17,
+      "T4": 50,
+      "T5": 45,
+      "T6": 50,
+      "T7": 28,
+      "T8": 50,
+      "T9": 30,
+      "T10": 47
+    },
+    "sources": {
+      "T1": "B0",
+      "T2": "cap100-edge/T2",
+      "T3": "cap100/T3",
+      "T4": "cap100-p2/T4/mix",
+      "T5": "B0",
+      "T6": "B0",
+      "T7": "cap100/T7",
+      "T8": "cap100-p3/T8/mix",
+      "T9": "B0",
+      "T10": "cap100-len/T10"
+    },
+    "unique_training_episodes": 800,
+    "per_task_training_counts": {
+      "T1": {
+        "unique_physical_episodes": 50,
+        "by_source": {
+          "b0_original": 50
+        },
+        "within_cap": true
+      },
+      "T2": {
+        "unique_physical_episodes": 100,
+        "by_source": {
+          "b0_original": 50,
+          "new_oracle": 50
+        },
+        "within_cap": true
+      },
+      "T3": {
+        "unique_physical_episodes": 100,
+        "by_source": {
+          "b0_original": 50,
+          "new_oracle": 50
+        },
+        "within_cap": true
+      },
+      "T4": {
+        "unique_physical_episodes": 100,
+        "by_source": {
+          "b0_original": 50,
+          "new_oracle": 50
+        },
+        "within_cap": true
+      },
+      "T5": {
+        "unique_physical_episodes": 50,
+        "by_source": {
+          "b0_original": 50
+        },
+        "within_cap": true
+      },
+      "T6": {
+        "unique_physical_episodes": 50,
+        "by_source": {
+          "b0_original": 50
+        },
+        "within_cap": true
+      },
+      "T7": {
+        "unique_physical_episodes": 100,
+        "by_source": {
+          "b0_original": 50,
+          "new_oracle": 50
+        },
+        "within_cap": true
+      },
+      "T8": {
+        "unique_physical_episodes": 100,
+        "by_source": {
+          "b0_original": 50,
+          "new_oracle": 50
+        },
+        "within_cap": true
+      },
+      "T9": {
+        "unique_physical_episodes": 50,
+        "by_source": {
+          "b0_original": 50
+        },
+        "within_cap": true
+      },
+      "T10": {
+        "unique_physical_episodes": 100,
+        "by_source": {
+          "b0_original": 50,
+          "new_oracle": 50
+        },
+        "within_cap": true
+      }
+    },
+    "vs_B0": {
+      "point_pp": 21.4,
+      "lower95_pp": 18.0
+    }
+  },
+  "excluded": {
+    "T9": "p2 collection stop: 0 successes in first 10; no training or policy verdict",
+    "len_T7": {
+      "status": "operator stopped fresh evaluation",
+      "partial_episodes": 12,
+      "trained_updates": 32000,
+      "used_in_combination": false
+    },
+    "len_T3_T2": "not started",
+    "align_T3": "waiting session stopped before any collection/compute stage"
+  }
+}
