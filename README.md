@@ -13,6 +13,12 @@
 
 [과업별 결과와 학습 설정](experiments/task-408/DATA-RESULTS.md) · [통계와 seed 감사](experiments/task-408/STATS-AUDIT.md)
 
+## TASK-390 결과: 과업당 100개 상한 (2026-12-09)
+
+과업당 고유 학습 에피소드 최대 100개 조건에서 같은 공개 평가 500회를 비교했다. 기준선 B0는 **296/500**, 마지막으로 완료한 조합 `cap100-p3`는 **398/500(79.6%)**이었다. 공개 평가까지 완료한 len T10만 교체한 **중단 시점 집계는 403/500(80.6%)**이며, 전체 len 실험이 완료된 결과는 아니다.
+
+[결과 및 재현 절차](experiments/task-390/cap100-report/README.md) · [환경 명세](experiments/task-390/cap100-report/environment.json) · [결과 집계](experiments/task-390/cap100-report/results.json).
+
 ## 이전 RECAP 결과 (2026-12-03 기준)
 
 모든 수치는 공개 평가(과업당 seed 50개, 10개 과업 500회)이고, 차이는 같은 (과업, seed)끼리 짝지어 계산했다. B0은 오라클 시범만으로 학습한 기준선이다.
