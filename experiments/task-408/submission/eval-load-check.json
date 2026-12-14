@@ -1,0 +1,17 @@
+{
+  "mode": "offline_cpu_synthetic_input",
+  "load_path": "SmolVLAPolicy.from_pretrained(strict=True)",
+  "processor_path": "make_pre_post_processors (packaged stats)",
+  "action_shape": [
+    1,
+    16
+  ],
+  "action_finite": true,
+  "parameter_dtypes_tensors": {
+    "torch.bfloat16": 474,
+    "torch.float32": 26
+  },
+  "device": "cpu",
+  "gpu_initialized": false,
+  "simulator_evaluation": false
+}

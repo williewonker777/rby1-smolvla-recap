@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Run in a Bash shell with the course environment activated (lerobot-arena).
+# Set COURSE_DIR and REPO_DIR to absolute checkouts; the single model is fetched with Git LFS.
+# Set EVAL_SEEDS_DIR only when the teaching staff supplies its official evaluation seed files.
+set -euo pipefail
+: "${COURSE_DIR:?Set COURSE_DIR to the lightwheel_rby1_transfer checkout}"
+: "${REPO_DIR:?Set REPO_DIR to the rby1-smolvla-recap checkout}"
+SUBMISSION="$(cd -- "$REPO_DIR/experiments/task-408/submission" && pwd)"
+SEEDS="${EVAL_SEEDS_DIR:-$COURSE_DIR/vla_lab/eval_seeds}"
+OUTPUT="${EVAL_OUTPUT_DIR:-$HOME/vla_lab_runs/submit-O50-200k-FP32}"
+[[ "$SEEDS" = /* && "$OUTPUT" = /* && ! -e "$OUTPUT" ]] || {
+    echo "Use an absolute seed path and a new, absolute output path: $OUTPUT" >&2; exit 2;
+}
+# Also rejects an unhydrated LFS pointer or altered normalization files.
+(cd -- "$SUBMISSION" && sha256sum --check checkpoint.sha256)
+for n in {1..10}; do test -s "$SEEDS/T$n.json"; done
+cd -- "$COURSE_DIR"
+./vla_lab/eval_smolvla.sh \
+    --policy-path "$SUBMISSION/pretrained_model" \
+    --output "$OUTPUT" --seeds-dir "$SEEDS" \
+    --episodes 50 --n-action-steps 50 --device cuda:0

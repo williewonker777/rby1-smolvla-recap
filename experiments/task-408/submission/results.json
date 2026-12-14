@@ -1,0 +1,577 @@
+{
+  "submitted_model": "O50-200k-FP32",
+  "model_sha256": "22656da5be13ddf09db5df56bdc4fbf86eb2a257b934a0b5cb9f1ecd5503ad5e",
+  "dataset": {
+    "total_episodes": 500,
+    "frames": 188466,
+    "counts": {
+      "T1": 50,
+      "T2": 50,
+      "T3": 50,
+      "T4": 50,
+      "T5": 50,
+      "T6": 50,
+      "T7": 50,
+      "T8": 50,
+      "T9": 50,
+      "T10": 50
+    },
+    "seed_min": 0,
+    "seed_max": 54
+  },
+  "public_seed_range": [
+    100000,
+    100049
+  ],
+  "std_definition": "Sample SD across 10 per-task success rates (at 50 attempts/task), not across learning seeds",
+  "confirm4_non_public": {
+    "seeds": [
+      780000,
+      780049
+    ],
+    "B0": 306,
+    "O50-100k": 387,
+    "O50-200k-FP32": 459,
+    "pairs": 500,
+    "fp32_vs_100k_difference_pp": 14.4,
+    "fp32_vs_100k_boot95_pp": [
+      10.8,
+      18.0
+    ]
+  },
+  "vram": {
+    "train": {
+      "pytorch_reserved_gib": 6.94,
+      "nvidia_smi_peak_mib": null,
+      "full_measurement_status": "not performed; user requested evaluation only"
+    },
+    "eval": {
+      "metric": "max of three evaluation segments measured with nvidia-smi memory.used",
+      "observed_peak_mib": 5537,
+      "observed_peak_gib": 5.4072,
+      "peak_segment": "gpu1",
+      "samples": 254410,
+      "segments": [
+        {
+          "segment": "legacy-t1-t2",
+          "gpu": 1,
+          "gpu_model": "NVIDIA GeForce RTX 5080",
+          "capacity_mib_nvidia_smi": 16303,
+          "metric": "nvidia-smi memory.used (whole GPU)",
+          "nominal_sample_interval_ms": 100,
+          "observed_peak_mib": 5278,
+          "baseline_mib": 2,
+          "observed_peak_gib": 5.1543,
+          "peak_utc": "2026-12-14T01:46:07.559000+00:00",
+          "samples": 24365,
+          "start_utc": "2026-12-14T01:24:26+00:00",
+          "stop_utc": "2026-12-14T02:05:05+00:00",
+          "wall_s": 2439,
+          "csv_sha256": "d9986f88e2f591083bd6b6d75d409fe5dfa9a87cfc70976e08ca828efed5b7a6",
+          "launcher_exit": 137
+        },
+        {
+          "segment": "gpu0",
+          "gpu": 0,
+          "gpu_model": "NVIDIA GeForce RTX 5080",
+          "capacity_mib_nvidia_smi": 16303,
+          "metric": "nvidia-smi memory.used (whole GPU)",
+          "nominal_sample_interval_ms": 100,
+          "observed_peak_mib": 5401,
+          "baseline_mib": 15,
+          "observed_peak_gib": 5.2744,
+          "peak_utc": "2026-12-14T03:51:58.275000+00:00",
+          "samples": 117239,
+          "start_utc": "2026-12-14T01:49:50+00:00",
+          "stop_utc": "2026-12-14T05:05:27+00:00",
+          "wall_s": 11737,
+          "csv_sha256": "d519dfcd402c0c1f8078a4cc9240f5dc45f07ae2a1ee0e721597714be8387215",
+          "launcher_exit": 0
+        },
+        {
+          "segment": "gpu1",
+          "gpu": 1,
+          "gpu_model": "NVIDIA GeForce RTX 5080",
+          "capacity_mib_nvidia_smi": 16303,
+          "metric": "nvidia-smi memory.used (whole GPU)",
+          "nominal_sample_interval_ms": 100,
+          "observed_peak_mib": 5537,
+          "baseline_mib": 3,
+          "observed_peak_gib": 5.4072,
+          "peak_utc": "2026-12-14T02:05:24.143000+00:00",
+          "samples": 112806,
+          "start_utc": "2026-12-14T02:05:06+00:00",
+          "stop_utc": "2026-12-14T05:13:20+00:00",
+          "wall_s": 11294,
+          "csv_sha256": "8265cc71b0c2da3dc96a07ff8c241b95c7b7930a8f08466679265beddee35d09",
+          "launcher_exit": 0
+        }
+      ]
+    }
+  },
+  "historical_original_training": {
+    "wall_s": 70750,
+    "pytorch_reserved_gib": 6.94,
+    "original_nvidia_smi_peak_mib": null
+  },
+  "failure_classifier_sha256": "3dbc244614f77d5a34a29664587193e2159721ef6a1ae25a004f9e2ef83978d4",
+  "videos": [
+    {
+      "arm": "B0",
+      "task": "T10",
+      "seed": 100000,
+      "outcome": "failure",
+      "filename": "T10-B0-failure-100000.mp4",
+      "sha256": "607e21b248d6546657c2017448bf9236fe0b2700402afcf6c35d960267290a75"
+    },
+    {
+      "arm": "O50-200k-FP32",
+      "task": "T10",
+      "seed": 100000,
+      "outcome": "success",
+      "filename": "T10-O50-200k-FP32-success-100000.mp4",
+      "sha256": "42a91283c190a1918abfaa1d5a58e6367417942002fd536f80cdc3c5484f34a7"
+    },
+    {
+      "arm": "O50-200k-FP32",
+      "task": "T3",
+      "seed": 100003,
+      "outcome": "failure",
+      "filename": "T3-O50-200k-FP32-failure-100003.mp4",
+      "sha256": "c894ee0ab9008ce12616df01402ad1269250d148c2a4e147562622bd0f94fc52"
+    }
+  ],
+  "matched_video_pair": true,
+  "public": {
+    "B0": {
+      "successes": 287,
+      "episodes": 500,
+      "mean_pct": 57.4,
+      "task_sd_pct_sample": 30.478407657443874,
+      "per_task": {
+        "T1": {
+          "successes": 44,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 3,
+            "transport": 2,
+            "place": 1,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T2": {
+          "successes": 26,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 17,
+            "transport": 6,
+            "place": 1,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T3": {
+          "successes": 9,
+          "episodes": 50,
+          "failures": {
+            "approach": 1,
+            "grasp": 33,
+            "transport": 7,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T4": {
+          "successes": 28,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 22,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T5": {
+          "successes": 47,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 3,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T6": {
+          "successes": 50,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T7": {
+          "successes": 13,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 8,
+            "transport": 1,
+            "place": 28,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T8": {
+          "successes": 36,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 7,
+            "transport": 4,
+            "place": 2,
+            "timeout": 1,
+            "unknown": 0
+          }
+        },
+        "T9": {
+          "successes": 24,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 17,
+            "transport": 1,
+            "place": 8,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T10": {
+          "successes": 10,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 29,
+            "transport": 10,
+            "place": 1,
+            "timeout": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "failures": {
+        "approach": 1,
+        "grasp": 114,
+        "transport": 31,
+        "place": 66,
+        "timeout": 1,
+        "unknown": 0
+      }
+    },
+    "O50-100k": {
+      "successes": 381,
+      "episodes": 500,
+      "mean_pct": 76.2,
+      "task_sd_pct_sample": 22.019183555355646,
+      "per_task": {
+        "T1": {
+          "successes": 49,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 1,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T2": {
+          "successes": 35,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 8,
+            "transport": 7,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T3": {
+          "successes": 17,
+          "episodes": 50,
+          "failures": {
+            "approach": 3,
+            "grasp": 22,
+            "transport": 8,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T4": {
+          "successes": 32,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 18,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T5": {
+          "successes": 49,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 1,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T6": {
+          "successes": 50,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T7": {
+          "successes": 31,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 17,
+            "transport": 2,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T8": {
+          "successes": 49,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 1,
+            "transport": 0,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T9": {
+          "successes": 38,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 4,
+            "transport": 2,
+            "place": 6,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T10": {
+          "successes": 31,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 10,
+            "transport": 9,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "failures": {
+        "approach": 3,
+        "grasp": 62,
+        "transport": 28,
+        "place": 26,
+        "timeout": 0,
+        "unknown": 0
+      }
+    },
+    "O50-200k-FP32": {
+      "successes": 451,
+      "episodes": 500,
+      "mean_pct": 90.2,
+      "task_sd_pct_sample": 10.768266135063508,
+      "per_task": {
+        "T1": {
+          "successes": 48,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 1,
+            "place": 1,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T2": {
+          "successes": 46,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 2,
+            "place": 0,
+            "timeout": 2,
+            "unknown": 0
+          }
+        },
+        "T3": {
+          "successes": 33,
+          "episodes": 50,
+          "failures": {
+            "approach": 3,
+            "grasp": 10,
+            "transport": 4,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T4": {
+          "successes": 49,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 1,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T5": {
+          "successes": 49,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 1,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T6": {
+          "successes": 50,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T7": {
+          "successes": 43,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 4,
+            "transport": 2,
+            "place": 1,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T8": {
+          "successes": 48,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 0,
+            "transport": 0,
+            "place": 0,
+            "timeout": 2,
+            "unknown": 0
+          }
+        },
+        "T9": {
+          "successes": 46,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 1,
+            "transport": 3,
+            "place": 0,
+            "timeout": 0,
+            "unknown": 0
+          }
+        },
+        "T10": {
+          "successes": 39,
+          "episodes": 50,
+          "failures": {
+            "approach": 0,
+            "grasp": 5,
+            "transport": 5,
+            "place": 0,
+            "timeout": 1,
+            "unknown": 0
+          }
+        }
+      },
+      "failures": {
+        "approach": 3,
+        "grasp": 20,
+        "transport": 17,
+        "place": 4,
+        "timeout": 5,
+        "unknown": 0
+      }
+    }
+  },
+  "fp32_vs_b0": {
+    "pairs": 500,
+    "wins": 177,
+    "losses": 13,
+    "difference_pp": 32.8,
+    "boot95_pp": [
+      28.6,
+      37.0
+    ],
+    "mcnemar_exact_two_sided": 6.098632634581427e-38
+  },
+  "fp32_vs_100k": {
+    "pairs": 500,
+    "wins": 90,
+    "losses": 20,
+    "difference_pp": 14.0,
+    "boot95_pp": [
+      10.2,
+      17.8
+    ],
+    "mcnemar_exact_two_sided": 8.637551655996454e-12
+  }
+}
