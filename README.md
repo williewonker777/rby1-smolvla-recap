@@ -8,8 +8,8 @@
 |---|---|
 | 최종 가중치 하나 | [pretrained_model (Git LFS)](experiments/task-408/submission/pretrained_model/) · [SHA256](experiments/task-408/submission/checkpoint.sha256) |
 | 평가 명령 | [EVAL-COMMAND.txt](experiments/task-408/submission/EVAL-COMMAND.txt) |
-| 재현과 집계 | [제출 패키지](experiments/task-408/submission/) · [공개 500쌍](experiments/task-408/submission/public-pairs.csv) · [평가 VRAM](experiments/task-408/submission/vram-measurement.json) |
-| 발표 준비 | [아래 10분 슬라이드 구성](#10분-발표-구성) · [세 팀원의 공동 시행착오 원장](TRIALS.md) · [이전 TASK-390/406/408](RESEARCH-HISTORY.md) |
+| 재현과 집계 | [제출 패키지](experiments/task-408/submission/) · [공개 500쌍](experiments/task-408/submission/public-pairs.csv) · [VRAM 측정값](experiments/task-408/submission/vram-measurement.json) |
+| 발표 준비 | [발표 PPTX](experiments/task-408/submission/RB-Y1-SmolVLA.pptx) · [10분 발표 구성](#10분-발표-구성) · [세 팀원의 공동 시행착오 원장](TRIALS.md) · [이전 TASK-390/406/408](RESEARCH-HISTORY.md) |
 
 ## 1. 팀원 공식 결과 비교와 최종 선택
 
@@ -72,13 +72,14 @@ O50-200k-FP32 조합은 별도 확인 블록에서 채택한 뒤 **같은 가중
 
 ## 5. 최종 설정·자원·수업 조건
 
-| 항목 | 최종 제출본 |
+| 항목 | 설정 및 측정 결과 |
 |---|---|
 | 가중치 | `lerobot/smolvla_base`에서 시작한 LeRobot 0.4.3 SmolVLA. 동결 VLM·학습 대상만 FP32, 200,000 step의 마지막 체크포인트 |
 | 데이터·누수 방지 | 오라클 성공 시범 **50개/과업, 500개, 188,466프레임**, 실제 수집 seed **0–54**, 학습 seed **1000**. 공개 평가 시범 및 추가 DART 없음. [시범 원장](experiments/task-408/submission/oracle-seeds.json) |
 | 학습 설정 | batch 16, AdamW, LR `1e-4`, warmup 1k, cosine decay 200k. [train_config.json](experiments/task-408/submission/pretrained_model/train_config.json) |
-| 학습 시간·VRAM | **19시간 39분 10초**, 16 GB급 RTX 5080, PyTorch allocator 상한 7.5 GiB, reserved 최대 **6.94 GiB**. 원 실행의 학습 `nvidia-smi` 피크 기록은 없으며 이 값을 대신 쓰지 않음 |
-| 공개 평가 VRAM | 16 GB급 RTX 5080에서 `nvidia-smi` 최대 **5,537 MiB (5.41 GiB)**, 100 ms 표본. [측정 근거](experiments/task-408/submission/vram-measurement.json) |
+| 제출 모델 학습 | **19시간 39분 10초** · RTX 5080 · PyTorch 최대 예약량 **6.94 GiB**(상한 7.5 GiB). 학습 중 `nvidia-smi` 최댓값은 기록하지 않음 |
+| 제출 모델 평가 | 공개 500회 · RTX 5080 · `nvidia-smi` GPU 전체 최대 **5,537 MiB (5.41 GiB)**, 100 ms 간격. [측정 기록](experiments/task-408/submission/vram-measurement.json) |
+| 참고: 혼합 시범 893개 | 제출 모델과 동일: RTX 5080 · 배치 16 · 20만 스텝 · FP32. `nvidia-smi`로 관측한 GPU 전체 최대 **9,885 MiB (9.65 GiB)**, 학습 프로세스 최대 **7,438 MiB (7.26 GiB)** |
 | 평가·추론 | 수업 환경 그대로, chunk 50 · 실행 `--n-action-steps 50`. 공개 자체 평가 500회 완료, 조교 비공개 평가는 팀이 실행하지 않음 |
 | 배포 | Git LFS의 **pretrained_model 1개**만 사용. `training_state` 및 대안 가중치 미포함 |
 
@@ -94,7 +95,6 @@ export COURSE_DIR="$HOME/lightwheel_rby1_transfer"
 export REPO_DIR="$HOME/rby1-smolvla-recap"
 export DATA_DIR="$HOME/vla-submit/data"
 S="$REPO_DIR/experiments/task-408/submission"
-
 # 1. 시범 50개/과업 수집 → 검증 → 원 영상 보존 view
 bash "$S/prepare-data.sh"
 
@@ -118,19 +118,19 @@ EVAL_OUTPUT_DIR="$HOME/vla-submit/eval/O50-200k-FP32" bash "$S/EVAL-COMMAND.txt"
 
 ## 10분 발표 구성
 
-| 장 / 시간 | 발표할 문장 | 슬라이드에 넣을 근거 |
+[발표 자료](experiments/task-408/submission/RB-Y1-SmolVLA.pptx) · [쪽별 진행표와 영상](experiments/task-408/submission/TALK.md) · 대본 **9분 38초** (33장 중 27장 발표)
+
+| 슬라이드 | 구간 | 핵심 내용 |
 |---|---|---|
-| 1 · **0:35** | “시범을 추가하지 않고 공개 성공률을 57.4%에서 90.2%로 높였습니다.” | 연구 질문, RB-Y1/T1–T10, +32.8%p |
-| 2 · **0:55** | “먼저 수업의 25k 기준선을 재현하고 평가 조건을 그대로 뒀습니다.” | 오라클 50/과업, 수집→학습→평가, B0 287/500, 공개 seed |
-| 3 · **1:15** | “가장 잦은 실패는 파지였고, 물체를 놓친 뒤에도 운반이 이어졌습니다.” | B0 파지 114/213, T7 오프셋 예, 팀원 진단 사례 |
-| 4 · **1:25** | “RECAP으로 손 선택은 바꿀 수 있었지만 성공률 우위는 확인하지 못했고, 짧은 재계획·복구·상태 가림도 전체 이득이 불확실했습니다.” | [공동 시행착오 표](TRIALS.md): RECAP 대 BC → 손 지정(williewonker777), 짧은 실행 → 접촉 경로(Stick-0), 전체 가림 → 접근 구간만 가림(LimDaeKyung) |
-| 5 · **1:15** | “같은 자료에서 학습을 늘린 대조는 개선됐고, 최종 조합은 별도 확인 후 고정했습니다.” | 139→162/200·138→213/250, FP32 단독 미확증, 공개 500회 후보 비교와 최종 채택 |
-| 6 · **1:10** | “같은 서버에서 B0와 짝지어 비교하니 +32.8%p였습니다.” | 공개 성공률 평균±과업 SD, paired 95% 구간, 과업별 성공 표 |
-| 7 · **1:25** | “파지 실패가 114→20으로 줄었습니다. 영상은 같은 배치의 사례입니다.” | 실패 단계 표, T10 실패·성공 2편(필요하면 3배속), T3 잔여 실패 |
-| 8 · **1:25** | “최종 학습 비용과 근거가 빠진 부분까지 공개합니다.” | 시범 500개, 19시간 39분, 평가 VRAM 5,537 MiB, 학습 실측 누락·반복 seed 한계, 팀원별 기여 |
-| 9 · **0:35** | “과업을 직접 진단해 같은 자료에서 개선했고, 남은 약점은 T3입니다.” | 최종 모델·평가 명령 링크, 결론 한 문장 |
-| **합계** | **10:00** | |
+| 1, 3–5 | 0:00–1:02 | 팀원 역할과 연구 질문. 기준 모델은 287/500회 성공했고 실패 213건 중 114건이 파지 단계였다. |
+| 6–11 | 1:02–3:35 | 재계획 간격, 시범 경로, 관절 마스킹과 증강 실험에서 과업별 효과와 전체 성공률을 구분한다. |
+| 12–15 | 3:35–5:10 | 파지 위치 오차에서 학습 기간과 정밀도 가설을 세웠다. FP32 단독 효과는 확정하지 못했다. |
+| 16–19 | 5:10–6:19 | 내부 확인과 공개 평가를 구분한다. 세 후보를 합치지 않고 451/500회 성공한 단일 정책을 선정했다. |
+| 20–25 | 6:19–8:25 | 파지 실패 114→20건, T10의 동일 배치 성공·실패 영상과 T3에서 남은 한계를 보여 준다. |
+| 26–28 | 8:25–9:38 | 실험별 판정, 최종 설정과 VRAM, 케첩병 측면 파지 후속 실험을 설명한다. |
+
+2쪽은 발표자용 목차, 29–33쪽은 질의응답용 보충 자료다.
 
 **채점 항목별 근거:** 진단은 실패 단계와 실제 파지 위치로, 가설은 같은 시범의 학습 연장 예측으로, 설계는 단일 변경 대조로, 분석은 공개 짝 비교·미확증 결과·한계로 보여 준다. 독창성은 복잡한 모델을 더하는 대신, 이 로봇의 빈손 운반과 파지 오차에서 실험을 시작했다는 점이다.
 
-**LMS 제출:** GitHub 링크·[평가 명령 TXT](experiments/task-408/submission/EVAL-COMMAND.txt)·발표 PPTX를 팀 대표가 제출한다. 마감 **12월 15일 23:59**, 발표 **12월 17일**. 발표 파일에 넣을 실제 팀명·발표자는 팀에서 확인한다.
+**LMS 제출:** GitHub 링크·[평가 명령 TXT](experiments/task-408/submission/EVAL-COMMAND.txt)·발표 PPTX를 팀 대표가 제출한다. 마감 **12월 15일 23:59**, 발표 **12월 17일**.

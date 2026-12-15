@@ -43,7 +43,50 @@
     "train": {
       "pytorch_reserved_gib": 6.94,
       "nvidia_smi_peak_mib": null,
-      "full_measurement_status": "not performed; user requested evaluation only"
+      "full_measurement_status": "No full-run nvidia-smi trace for the original training run."
+    },
+    "comparison_train": {
+      "experiment": "TASK-406 / Round 8 / BC200",
+      "internal_arm": "B7",
+      "is_submitted_run": false,
+      "status": "complete",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "base_policy": "lerobot/smolvla_base",
+      "steps": 200000,
+      "batch_size": 16,
+      "seed": 1000,
+      "trainable_precision": "fp32",
+      "dataset": {
+        "kind": "mixed demonstrations",
+        "episodes": 893,
+        "frames": 395431,
+        "submitted_oracle_episodes": 500,
+        "submitted_oracle_frames": 188466
+      },
+      "trainable_tensors": 156,
+      "trainable_elements": 99882432,
+      "extra_trainable_tensor": "model.advantage_nonnull",
+      "submitted_trainable_tensors": 155,
+      "samples": 112188,
+      "start_utc": "2026-12-14T05:39:15.499400+00:00",
+      "end_utc": "2026-12-14T23:15:24.997539+00:00",
+      "sampling_evidence": {
+        "timeline_file": "gpu-observations.jsonl",
+        "timeline_sha256": "d43ff166f0b22180eb4cce5c83571b2d00741b3dc9eeff25d515e7636272e9cd"
+      },
+      "whole_gpu": {
+        "metric": "nvidia-smi memory.used",
+        "includes_other_processes": true,
+        "observed_peak_mib": 9885,
+        "observed_peak_gib": 9.6533,
+        "first_peak_utc": "2026-12-14T12:46:01.508746+00:00"
+      },
+      "training_worker": {
+        "metric": "nvidia-smi pmon -s m (sum across training process group per sample)",
+        "observed_peak_mib": 7438,
+        "observed_peak_gib": 7.2637,
+        "first_peak_utc": "2026-12-14T05:39:47.550505+00:00"
+      }
     },
     "eval": {
       "metric": "max of three evaluation segments measured with nvidia-smi memory.used",

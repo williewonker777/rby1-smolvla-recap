@@ -6,7 +6,7 @@
 |---|---|
 | 최종 가중치 1개 | [pretrained_model/](pretrained_model/) · [SHA256](checkpoint.sha256). Git LFS의 모델 1개, optimizer 등 training_state는 제외 |
 | 조교 실행 명령 | [EVAL-COMMAND.txt](EVAL-COMMAND.txt) |
-| 10분 발표 | [RB-Y1-SmolVLA.pptx](RB-Y1-SmolVLA.pptx) · [발표 진행표](TALK.md) |
+| 10분 발표 | [RB-Y1-SmolVLA.pptx](RB-Y1-SmolVLA.pptx) · [발표 진행표](TALK.md) · 33장 중 27장 발표, 대본 9분 38초 |
 | 코드·설정 | [재현 순서](#재현-순서-데이터--학습--평가) · [시범 seed와 원본 인덱스](oracle-seeds.json) · [학습 config](pretrained_model/train_config.json) · [FP32 실행기](tools/t408_train_fp32.py) |
 | 결과·근거 | [공개 500쌍](public-pairs.csv) · [집계](results.json) · [VRAM 측정](vram-measurement.json) · [비교 영상](media/) |
 
@@ -67,10 +67,17 @@
 | Optimizer | AdamW LR `1e-4`, warmup 1k, cosine decay 200k, min LR `2.5e-6`, β=(0.9, 0.95), ε=`1e-8`, weight decay `1e-10`, grad clip `10` |
 | 추론 | course 기본 평가 경로, 저장된 mean/std, resize/pad 512², 상태·행동 16차원, flow 적분 10 step, chunk 50 / 실행 50 |
 | 학습 시간 | 원 체크포인트 **19시간 39분 10초** |
-| `nvidia-smi` 학습 피크 | 원 실행의 전 구간 실측 기록 없음. PyTorch reserved 피크 **6.94 GiB**는 별도 지표 |
-| `nvidia-smi` 평가 피크 | RTX 5080 **5,537 MiB (5.41 GiB)**, 제출 가중치 공개 500회 병렬 평가 중 GPU별 관측 최대값 |
 
-평가 VRAM은 두 16 GB급 GPU의 각 평가 구간에서 nvidia-smi memory.used를 100 ms 간격으로 기록하고 그중 가장 큰 관측값을 보고했다. 원 학습의 총 VRAM 시계열은 보존되지 않았고 학습 계측용 재현은 생략했다. 공개 평가는 처음 저장된 가중치만 사용했다.
+### GPU 메모리 최댓값 · RTX 5080
+
+| 측정 대상 | 지표 | 최댓값 |
+|---|---|---:|
+| **제출 모델 학습** | PyTorch 최대 예약량 (`max_memory_reserved`) | **6.94 GiB** |
+| **제출 모델 평가** | `nvidia-smi` GPU 전체 사용량 (`memory.used`) | **5,537 MiB (5.41 GiB)** |
+
+제출 모델은 오라클 시범 500개로 학습했다. 학습 중 `nvidia-smi` 최댓값은 기록하지 않았다. 공개 평가 500회에서는 GPU 두 장의 사용량을 100 ms 간격으로 기록하고, 세 구간의 표본 254,410개 중 GPU 한 장의 최댓값을 보고했다.
+
+**참고: 혼합 시범 893개로 학습한 모델.** `nvidia-smi` 표본 112,188개에서 GPU 전체 최대는 **9,885 MiB (9.65 GiB)**, 학습 프로세스만 집계한 최대는 **7,438 MiB (7.26 GiB)**였다. GPU 기종(RTX 5080), 배치 크기(16), 학습 스텝(20만), seed(1000), 학습 가중치 정밀도(FP32)는 제출 모델과 동일하다. 시범 구성과 학습 텐서 수(156개 대 155개)는 다르다. [측정 구간·표본 수·로그 해시](vram-measurement.json)
 
 `model.safetensors`는 **1,099,927,592 bytes**, SHA256 `22656da5be13ddf09db5df56bdc4fbf86eb2a257b934a0b5cb9f1ecd5503ad5e`다. config·전후처리·정규화 통계를 포함한 평가용 여섯 파일은 공개 평가 파일과 동일하다. 일곱 번째 `train_config.json`은 기기별 데이터·출력 경로 두 곳만 상대경로로 정리했다. [CPU 추론 검사](eval-load-check.json)로 저장된 전후처리를 거친 `select_action` 출력이 유한한 `[1,16]`임을 별도로 확인했다.
 
